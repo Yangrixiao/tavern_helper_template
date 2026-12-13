@@ -25,6 +25,14 @@
             "default": "",
             "type": "string"
           }
+        },
+        "行动选项": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "default": "",
+            "type": "string"
+          }
         }
       }
     },
