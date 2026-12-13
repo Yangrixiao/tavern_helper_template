@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "世界": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "日期": {
+          "default": "待初始化",
+          "type": "string"
+        },
+        "时间": {
+          "default": "待初始化",
+          "type": "string"
+        },
+        "当前地点": {
+          "default": "待初始化",
+          "type": "string"
+        },
+        "当前状态": {
+          "default": "日常",
+          "type": "string",
+          "enum": [
+            "日常",
+            "谈判",
+            "拍摄中",
+            "直播中"
+          ]
+        }
+      }
+    },
+    "博主账号": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "现金余额": {
+          "default": 0,
+          "type": "number"
+        },
+        "粉丝数": {
+          "default": 0,
+          "type": "number"
+        },
+        "VIP订阅数": {
+          "default": 0,
+          "type": "number"
+        },
+        "频道口碑": {
+          "default": "待初始化",
+          "type": "string"
+        },
+        "已发布作品": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "直播间状态": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "是否开播": {
+              "default": false,
+              "type": "boolean"
+            },
+            "在线人数": {
+              "default": 0,
+              "type": "number"
+            },
+            "本场打赏": {
+              "default": 0,
+              "type": "number"
+            },
+            "当前点单": {
+              "default": "无",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "情报网": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "线上自荐": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "负债线索": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "校园八卦": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "掉马风险": {
+          "default": 0,
+          "type": "number"
+        }
+      }
+    },
+    "女伴花名册": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "女伴姓名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "身份与年龄": {
+            "default": "待初始化",
+            "type": "string"
+          },
+          "外形与特征": {
+            "default": "待初始化",
+            "type": "string"
+          },
+          "苦主状态": {
+            "default": "无",
+            "type": "string"
+          },
+          "隐私协议": {
+            "default": "未签约",
+            "type": "string"
+          },
+          "配合度": {
+            "default": 0,
+            "type": "number"
+          },
+          "沉沦度": {
+            "default": 0,
+            "type": "number"
+          },
+          "开发记录": {
+            "default": "尚未开发",
+            "type": "string"
+          },
+          "个人掉马风险": {
+            "default": 0,
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
