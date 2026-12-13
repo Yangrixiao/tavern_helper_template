@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 功能语义配色：玄墨宣纸 × 朱砂符印 × 鎏金细线 */
+  --c-bg-canvas: #141012;
+  --c-bg-surface: #1e171a;
+  --c-bg-elevated: #281e22;
+  --c-bg-hover: #33262b;
+  --c-bg-subtle: rgba(12, 9, 11, 0.56);
+
+  --c-primary: #d4a259;
+  --c-primary-soft: rgba(212, 162, 89, 0.14);
+  --c-primary-hover: rgba(212, 162, 89, 0.24);
+
+  --c-accent: #c93844;
+  --c-accent-bright: #ff8f99;
+  --c-accent-soft: rgba(201, 56, 68, 0.18);
+  --c-accent-border: rgba(201, 56, 68, 0.52);
+
+  --c-success: #6ba87c;
+  --c-success-soft: rgba(107, 168, 124, 0.16);
+  --c-success-border: rgba(107, 168, 124, 0.38);
+
+  --c-text-primary: #f1e6d8;
+  --c-text-secondary: #d4c4b6;
+  --c-text-muted: #a69285;
+
+  --c-border: rgba(212, 162, 89, 0.24);
+  --c-border-strong: rgba(212, 162, 89, 0.48);
+
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif;
+}
+
+body {
+  background: transparent;
+  color: var(--c-text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 4px 2px;
+  -webkit-font-smoothing: antialiased;
+}
