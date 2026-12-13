@@ -9,6 +9,11 @@ export const Schema = z.object({
         .transform(list => list.filter(item => item.trim().length > 0))
         .catch([])
         .prefault([]),
+      行动选项: z
+        .array(z.string().catch(''))
+        .transform(list => list.filter(item => item.trim().length > 0))
+        .catch([])
+        .prefault([]),
     })
     .prefault({}),
 

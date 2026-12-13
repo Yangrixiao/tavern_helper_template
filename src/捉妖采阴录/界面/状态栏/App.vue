@@ -15,10 +15,13 @@
         <BagPanel v-else />
       </div>
     </div>
+
+    <ActionChoicesBar />
   </div>
 </template>
 
 <script setup lang="ts">
+import ActionChoicesBar from './components/ActionChoicesBar.vue';
 import BagPanel from './components/BagPanel.vue';
 import CultivationPanel from './components/CultivationPanel.vue';
 import QuestRumorPanel from './components/QuestRumorPanel.vue';
