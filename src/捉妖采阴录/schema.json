@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "世界": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "当前时间": {
+          "default": "永宁十二年 三月初七 子时",
+          "type": "string"
+        },
+        "天气": {
+          "default": "暴雨倾盆",
+          "type": "string"
+        },
+        "当前区域": {
+          "default": "城郊荒野与破庙·城西破败土地庙",
+          "type": "string"
+        },
+        "江湖风闻": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "default": "",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "主角": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "捉妖境界": {
+          "default": "引气入门",
+          "type": "string",
+          "enum": [
+            "引气入门",
+            "凝阴小成",
+            "镇煞通玄",
+            "化阴御妖",
+            "玄阴大成",
+            "破妄宗师",
+            "万阴之主"
+          ]
+        },
+        "当前阴气": {
+          "default": 0,
+          "type": "number"
+        },
+        "突破所需阴气": {
+          "default": 300,
+          "type": "number"
+        },
+        "银两": {
+          "default": 0,
+          "type": "number"
+        },
+        "掌握术法": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "随身行囊": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "物品名"
+          },
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "委托与情报": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "进行中事项": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "事件名"
+          },
+          "additionalProperties": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "来源": {
+                "default": "未知",
+                "type": "string"
+              },
+              "目标": {
+                "default": "待明",
+                "type": "string"
+              },
+              "承诺报酬": {
+                "default": "待定",
+                "type": "string"
+              },
+              "进展": {
+                "default": "未开始",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "采阴花名册": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "录册女子": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "女子姓名"
+          },
+          "additionalProperties": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "身份与原形": {
+                "default": "未知",
+                "type": "string"
+              },
+              "年龄与体态": {
+                "default": "待查",
+                "type": "string"
+              },
+              "关系与沉沦度": {
+                "default": "初识",
+                "type": "string"
+              },
+              "前穴首破": {
+                "default": false,
+                "type": "boolean"
+              },
+              "后庭首破": {
+                "default": false,
+                "type": "boolean"
+              },
+              "口喉首破": {
+                "default": false,
+                "type": "boolean"
+              },
+              "累计贡献阴气": {
+                "default": 0,
+                "type": "number"
+              },
+              "状态备注": {
+                "default": "无",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
