@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "世界": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "当前时间": {
+          "default": "天授二年 三月十七 酉时",
+          "type": "string"
+        },
+        "天气": {
+          "default": "雨收云霁",
+          "type": "string"
+        },
+        "当前区域": {
+          "default": "洛阳神都·西市老茶肆",
+          "type": "string"
+        },
+        "已辟私坛": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "江湖风闻": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "主角": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "元炁": {
+          "default": 100,
+          "type": "number"
+        },
+        "元炁上限": {
+          "default": 100,
+          "type": "number"
+        },
+        "银两": {
+          "default": 0,
+          "type": "number"
+        },
+        "丹毒": {
+          "default": 0,
+          "type": "number"
+        },
+        "正道声望": {
+          "default": 0,
+          "type": "number"
+        },
+        "风月恶名": {
+          "default": 0,
+          "type": "number"
+        },
+        "师承": {
+          "default": "无（游方外差）",
+          "type": "string"
+        },
+        "掌握本领": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "随身行囊": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "物品名"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "委托与契约": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "进行中委托": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "委托名"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "定期复诊契": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "女子姓名"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "录册女子": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "女子姓名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "身份与原形": {
+            "default": "待查明",
+            "type": "string"
+          },
+          "年龄与体态": {
+            "default": "待观相",
+            "type": "string"
+          },
+          "品阶": {
+            "default": "丁品凡姿",
+            "type": "string",
+            "enum": [
+              "丁品凡姿",
+              "丙品佳丽",
+              "乙品尤物",
+              "甲品绝色"
+            ]
+          },
+          "元阴当量": {
+            "default": 30,
+            "type": "number"
+          },
+          "命门与软肋": {
+            "default": "待探明",
+            "type": "string"
+          },
+          "外貌与身材": {
+            "default": "待细观",
+            "type": "string"
+          },
+          "衣饰与失守": {
+            "default": "衣冠尚整",
+            "type": "string"
+          },
+          "名器潜质": {
+            "default": "待实操查验",
+            "type": "string"
+          },
+          "非人特征": {
+            "default": "无",
+            "type": "string"
+          },
+          "关系与沉沦度": {
+            "default": "羞耻抗拒",
+            "type": "string",
+            "enum": [
+              "敌意未服",
+              "羞耻抗拒",
+              "忌惮妥协",
+              "食髓知味",
+              "彻底雌堕"
+            ]
+          },
+          "调教与留痕记录": {
+            "default": "无",
+            "type": "string"
+          },
+          "玄阴奴印": {
+            "default": "无",
+            "type": "string",
+            "enum": [
+              "无",
+              "已种"
+            ]
+          },
+          "前穴首破": {
+            "default": "未",
+            "type": "string",
+            "enum": [
+              "未",
+              "已"
+            ]
+          },
+          "后庭首破": {
+            "default": "未",
+            "type": "string",
+            "enum": [
+              "未",
+              "已"
+            ]
+          },
+          "口喉首破": {
+            "default": "未",
+            "type": "string",
+            "enum": [
+              "未",
+              "已"
+            ]
+          },
+          "累计贡献元炁": {
+            "default": 0,
+            "type": "number"
+          },
+          "随行状态": {
+            "default": "在场",
+            "type": "string",
+            "enum": [
+              "在场",
+              "随行"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
