@@ -27,7 +27,10 @@ const poisonStacks = computed(() => getPoisonStacks(mc.value.丹毒));
         </div>
         <div class="stat-card">
           <small>正道声望</small>
-          <strong>{{ mc.正道声望 }} · {{ plate.label }}</strong>
+          <strong>
+            {{ mc.正道声望 }}
+            <span v-if="plate.nextThreshold !== null"> / {{ plate.nextThreshold }}</span>
+          </strong>
         </div>
         <div class="stat-card" :class="{ warn: mc.风月恶名 >= 15 }">
           <small>风月恶名</small>
@@ -37,8 +40,17 @@ const poisonStacks = computed(() => getPoisonStacks(mc.value.丹毒));
     </div>
 
     <div class="sec-block">
+      <h3 class="sec-title">腰牌权责 · {{ plate.label }}</h3>
       <div class="kv-row">
-        <span class="kv-key">门派师承</span>
+        <span class="kv-key">官权</span>
+        <span class="kv-val">{{ plate.privilege }}</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">交易</span>
+        <span class="kv-val">{{ plate.discount }} · {{ plate.commission }}</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">师承</span>
         <span class="kv-val">{{ mc.师承 }}</span>
       </div>
     </div>
