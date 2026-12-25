@@ -6,154 +6,201 @@
       "default": {},
       "type": "object",
       "properties": {
-        "日期": {
-          "default": "待初始化",
-          "type": "string"
-        },
-        "时间": {
-          "default": "待初始化",
+        "当前时间": {
+          "default": "2025年06月14日 星期六 19:30",
           "type": "string"
         },
         "当前地点": {
-          "default": "待初始化",
+          "default": "平民区与海滩社区-廉价汽车旅馆单间",
           "type": "string"
-        },
-        "当前状态": {
-          "default": "日常",
-          "type": "string",
-          "enum": [
-            "日常",
-            "谈判",
-            "拍摄中",
-            "直播中"
-          ]
         }
       }
     },
-    "博主账号": {
+    "主角": {
       "default": {},
       "type": "object",
       "properties": {
-        "现金余额": {
+        "美金": {
+          "default": 200,
+          "type": "number"
+        },
+        "合欢点": {
           "default": 0,
           "type": "number"
         },
-        "粉丝数": {
-          "default": 0,
-          "type": "number"
-        },
-        "VIP订阅数": {
-          "default": 0,
-          "type": "number"
-        },
-        "频道口碑": {
-          "default": "待初始化",
-          "type": "string"
-        },
-        "已发布作品": {
-          "default": [],
+        "社会身份与猎场": {
+          "default": [
+            "刚落地洛圣都的草根青年"
+          ],
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "直播间状态": {
+        "已拥能力与道具": {
           "default": {},
           "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "能力或道具名"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "分类": {
+                "default": "物品",
+                "type": "string",
+                "enum": [
+                  "技能",
+                  "药品",
+                  "权柄",
+                  "物品",
+                  "知识",
+                  "情报"
+                ]
+              },
+              "效果与状态": {
+                "default": "",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "任务板": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "当前任务": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "任务名"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "目标特征": {
+                "default": "",
+                "type": "string"
+              },
+              "玩法要求": {
+                "default": "",
+                "type": "string"
+              },
+              "美金奖励": {
+                "default": 0,
+                "type": "number"
+              },
+              "进度": {
+                "default": "进行中",
+                "type": "string",
+                "enum": [
+                  "进行中",
+                  "已完成"
+                ]
+              },
+              "解锁专属货位": {
+                "default": "",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "商城": {
+      "default": {
+        "常规货位": {},
+        "任务专属货位": {}
+      },
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "常规货位",
+          "任务专属货位"
+        ]
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "description": "商品名"
+        },
+        "additionalProperties": {
+          "type": "object",
           "properties": {
-            "是否开播": {
-              "default": false,
-              "type": "boolean"
+            "分类": {
+              "default": "物品",
+              "type": "string",
+              "enum": [
+                "技能",
+                "药品",
+                "权柄",
+                "物品",
+                "知识",
+                "情报"
+              ]
             },
-            "在线人数": {
+            "合欢点价格": {
               "default": 0,
               "type": "number"
             },
-            "本场打赏": {
-              "default": 0,
-              "type": "number"
-            },
-            "当前点单": {
-              "default": "无",
+            "效果简介": {
+              "default": "",
               "type": "string"
             }
           }
         }
       }
     },
-    "情报网": {
-      "default": {},
-      "type": "object",
-      "properties": {
-        "线上自荐": {
-          "default": [],
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "负债线索": {
-          "default": [],
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "校园八卦": {
-          "default": [],
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "掉马风险": {
-          "default": 0,
-          "type": "number"
-        }
-      }
-    },
-    "女伴花名册": {
+    "后宫档案": {
       "default": {},
       "type": "object",
       "propertyNames": {
         "type": "string",
-        "description": "女伴姓名"
+        "description": "女性姓名"
       },
       "additionalProperties": {
-        "default": {},
         "type": "object",
         "properties": {
-          "身份与年龄": {
-            "default": "待初始化",
+          "综合评级": {
+            "default": "C",
+            "type": "string",
+            "enum": [
+              "S",
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "阶层与职业": {
+            "default": "",
             "type": "string"
           },
-          "外形与特征": {
-            "default": "待初始化",
+          "名器与开发阶段": {
+            "default": "",
             "type": "string"
           },
-          "苦主状态": {
-            "default": "无",
+          "态度阶段": {
+            "default": "礼貌疏离",
+            "type": "string",
+            "enum": [
+              "警惕抗拒",
+              "礼貌疏离",
+              "动摇试探",
+              "顺从迎合",
+              "沉沦依赖",
+              "彻底驯服"
+            ]
+          },
+          "关系备注": {
+            "default": "",
             "type": "string"
-          },
-          "隐私协议": {
-            "default": "未签约",
-            "type": "string"
-          },
-          "配合度": {
-            "default": 0,
-            "type": "number"
-          },
-          "沉沦度": {
-            "default": 0,
-            "type": "number"
-          },
-          "开发记录": {
-            "default": "尚未开发",
-            "type": "string"
-          },
-          "个人掉马风险": {
-            "default": 0,
-            "type": "number"
           }
         }
       }
