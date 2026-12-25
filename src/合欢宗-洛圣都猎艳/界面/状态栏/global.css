@@ -1,48 +1,58 @@
+:root {
+  --c-bg: #0c0b10;
+  --c-surface: #15131d;
+  --c-surface-elevated: #1e1b29;
+  --c-surface-hover: #262235;
+  --c-border: rgba(212, 168, 83, 0.22);
+  --c-border-strong: rgba(212, 168, 83, 0.52);
+  --c-border-subtle: rgba(255, 255, 255, 0.08);
+  --c-primary: #d4a853;
+  --c-primary-soft: rgba(212, 168, 83, 0.14);
+  --c-accent: #e83f6f;
+  --c-accent-soft: rgba(232, 63, 111, 0.14);
+  --c-secondary: #2dd4bf;
+  --c-secondary-soft: rgba(45, 212, 191, 0.12);
+  --c-tier-high: #c084fc;
+  --c-tier-high-soft: rgba(192, 132, 252, 0.15);
+  --c-text: #f3efe6;
+  --c-text-muted: #9a93a6;
+  --c-text-dim: #6e677a;
+  --c-danger: #f43f5e;
+  --c-warning: #f59e0b;
+  --c-success: #34d399;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  /* 功能语义配色 — 洛圣都绯金夜色 × 合欢宗桃花仙韵 */
-  --c-surface-base: #120d17;
-  --c-surface-elevated: #1c1324;
-  --c-surface-card: #24182e;
-  --c-surface-glass: rgba(40, 24, 52, 0.82);
-  --c-surface-highlight: rgba(255, 59, 125, 0.12);
-
-  --c-primary: #ff3b7d;
-  --c-primary-hover: #ff5c94;
-  --c-primary-soft: rgba(255, 59, 125, 0.2);
-
-  --c-accent-gold: #f5b942;
-  --c-accent-gold-soft: rgba(245, 185, 66, 0.18);
-
-  --c-stamina-healthy: #2ee59d;
-  --c-stamina-warning: #f59e0b;
-  --c-danger: #ff2a55;
-  --c-danger-soft: rgba(255, 42, 85, 0.2);
-
-  --c-spirit: #b589ff;
-  --c-spirit-soft: rgba(181, 137, 255, 0.18);
-
-  --c-text-primary: #fdf4f8;
-  --c-text-secondary: #dec8d6;
-  --c-text-muted: #987f90;
-
-  --c-border: rgba(255, 94, 148, 0.26);
-  --c-border-subtle: rgba(255, 255, 255, 0.08);
-  --c-border-strong: rgba(245, 185, 66, 0.65);
-
-  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Songti SC', 'STSong', 'SimSun', serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
-}
-
 body {
   background: transparent;
-  color: var(--c-text-primary);
-  font-family: var(--font-sans);
+  color: var(--c-text);
+  font-family:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 自定义细滚动条 */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.5);
 }
