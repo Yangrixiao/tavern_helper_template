@@ -1,137 +1,103 @@
 <template>
-  <div
-    class="studio-shell"
-    :class="{
-      'is-open': isOpen,
-      'mode-live': isLive,
-      'mode-shooting': isShooting,
-      'risk-high': risk >= 66,
-    }"
-  >
-    <TopHeader :is-open="isOpen" @toggle="isOpen = !isOpen" />
-    <LiveBanner v-if="isLive" />
+  <div class="status-shell">
+    <HeaderBar
+      :time="store.data.世界.当前时间"
+      :location="store.data.世界.当前地点"
+      :usd="store.data.主角.美金"
+      :points="store.data.主角.合欢点"
+      :expanded="expanded"
+      :badge-count="activeQuestCount"
+      @toggle="expanded = !expanded"
+    />
 
-    <div v-if="isOpen" class="workspace">
-      <div class="tab-nav">
-        <button
-          v-for="tab in tabs"
-          :key="tab.key"
-          class="tab-btn"
-          :class="{ active: activeTab === tab.key }"
-          @click="activeTab = tab.key"
-        >
-          <i class="fa-solid" :class="tab.icon"></i>
-          <span>{{ tab.label }}</span>
-          <span v-if="tab.badge !== undefined" class="tab-badge">{{ tab.badge }}</span>
-        </button>
-      </div>
-      <div class="tab-body">
-        <OverviewTab v-if="activeTab === 'overview'" />
-        <IntelTab v-else-if="activeTab === 'intel'" />
-        <RosterTab v-else-if="activeTab === 'roster'" />
-        <WorksTab v-else />
-      </div>
+    <div v-if="expanded" class="panel-body">
+      <TabNav v-model="activeTab" :tabs="tabs" />
+
+      <main class="tab-content">
+        <ProfileTab
+          v-if="activeTab === 'profile'"
+          :identities="store.data.主角.社会身份与猎场"
+          :items="store.data.主角.已拥能力与道具"
+        />
+        <QuestTab v-else-if="activeTab === 'quests'" :quests="store.data.任务板.当前任务" />
+        <ShopTab
+          v-else-if="activeTab === 'shop'"
+          :shop="store.data.商城"
+          :current-points="store.data.主角.合欢点"
+        />
+        <HaremTab v-else :harem="store.data.后宫档案" />
+      </main>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useLocalStorage } from '@vueuse/core';
-import { computed, ref } from 'vue';
-import IntelTab from './components/IntelTab.vue';
-import LiveBanner from './components/LiveBanner.vue';
-import OverviewTab from './components/OverviewTab.vue';
-import RosterTab from './components/RosterTab.vue';
-import TopHeader from './components/TopHeader.vue';
-import WorksTab from './components/WorksTab.vue';
+import HaremTab from './components/HaremTab.vue';
+import HeaderBar from './components/HeaderBar.vue';
+import ProfileTab from './components/ProfileTab.vue';
+import QuestTab from './components/QuestTab.vue';
+import ShopTab from './components/ShopTab.vue';
+import TabNav, { type TabId, type TabMeta } from './components/TabNav.vue';
 import { useDataStore } from './store';
 
-type TabKey = 'overview' | 'intel' | 'roster' | 'works';
-
 const store = useDataStore();
-const isOpen = ref(false);
-const activeTab = useLocalStorage<TabKey>('ls_hunt_status:active_tab', 'overview');
 
-const isLive = computed(
-  () => store.data.博主账号.直播间状态.是否开播 || store.data.世界.当前状态 === '直播中',
+const expanded = ref(false);
+const activeTab = ref<TabId>('profile');
+
+const activeQuestCount = computed(
+  () => Object.values(store.data.任务板.当前任务).filter(q => q.进度 === '进行中').length,
 );
-const isShooting = computed(() => !isLive.value && store.data.世界.当前状态 === '拍摄中');
-const risk = computed(() => store.data.情报网.掉马风险);
 
-const tabs = computed(() => {
-  const intel = store.data.情报网;
-  const intelCount = intel.线上自荐.length + intel.负债线索.length + intel.校园八卦.length;
-  const rosterCount = Object.keys(store.data.女伴花名册 || {}).length;
-  const worksCount = store.data.博主账号.已发布作品.length;
+const exclusiveShopCount = computed(() => Object.keys(store.data.商城.任务专属货位 ?? {}).length);
+const totalShopCount = computed(
+  () => Object.keys(store.data.商城.常规货位 ?? {}).length + exclusiveShopCount.value,
+);
 
-  return [
-    { key: 'overview' as const, label: '频道与直播', icon: 'fa-tower-broadcast' },
-    { key: 'intel' as const, label: '情报网', icon: 'fa-satellite-dish', badge: intelCount },
-    { key: 'roster' as const, label: '女伴花名册', icon: 'fa-heart', badge: rosterCount },
-    { key: 'works' as const, label: '已发作品', icon: 'fa-film', badge: worksCount },
-  ];
-});
+const tabs = computed<TabMeta[]>(() => [
+  {
+    id: 'profile',
+    label: '身份道具',
+    icon: 'fa-solid fa-user-tie',
+    count: Object.keys(store.data.主角.已拥能力与道具).length,
+  },
+  {
+    id: 'quests',
+    label: '任务板',
+    icon: 'fa-solid fa-crosshairs',
+    count: activeQuestCount.value,
+  },
+  {
+    id: 'shop',
+    label: '动态商城',
+    icon: 'fa-solid fa-store',
+    count: totalShopCount.value,
+    highlight: exclusiveShopCount.value > 0,
+  },
+  {
+    id: 'harem',
+    label: '后宫档案',
+    icon: 'fa-solid fa-heart',
+    count: Object.keys(store.data.后宫档案).length,
+  },
+]);
 </script>
 
 <style scoped>
-.workspace {
-  border-top: 1px solid var(--c-border);
+.status-shell {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
 }
 
-.tab-nav {
-  display: flex;
-  gap: 2px;
-  padding: 6px 10px 0;
-  background: rgba(0, 0, 0, 0.22);
-  border-bottom: 1px solid var(--c-border);
-  overflow-x: auto;
+.panel-body {
+  background: var(--c-surface);
 }
 
-.tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--c-text-muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.tab-btn:hover {
-  color: var(--c-text);
-}
-
-.tab-btn.active {
-  color: var(--c-text);
-  border-bottom-color: var(--c-primary);
-}
-
-.tab-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 5px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  background: var(--c-surface-soft);
-  color: var(--c-text-muted);
-}
-
-.tab-btn.active .tab-badge {
-  background: var(--c-primary-soft);
-  color: var(--c-primary);
-}
-
-.tab-body {
+.tab-content {
   padding: 12px 14px 14px;
 }
 </style>

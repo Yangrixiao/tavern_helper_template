@@ -1,91 +1,80 @@
-export const Schema = z
-  .object({
-    世界: z
-      .object({
-        日期: z.string().prefault('待初始化'),
-        时间: z.string().prefault('待初始化'),
-        当前地点: z.string().prefault('待初始化'),
-        当前状态: z.enum(['日常', '谈判', '拍摄中', '直播中']).catch('日常').prefault('日常'),
-      })
-      .prefault({}),
-    博主账号: z
-      .object({
-        现金余额: z.coerce
-          .number()
-          .transform((v) => _.clamp(v, 0, 9999999))
-          .catch(0)
-          .prefault(0),
-        粉丝数: z.coerce
-          .number()
-          .transform((v) => _.clamp(v, 0, 9999999))
-          .catch(0)
-          .prefault(0),
-        VIP订阅数: z.coerce
-          .number()
-          .transform((v) => _.clamp(v, 0, 9999999))
-          .catch(0)
-          .prefault(0),
-        频道口碑: z.string().prefault('待初始化'),
-        已发布作品: z.array(z.string()).prefault([]),
-        直播间状态: z
-          .object({
-            是否开播: z.boolean().catch(false).prefault(false),
-            在线人数: z.coerce
-              .number()
-              .transform((v) => _.clamp(v, 0, 9999999))
-              .catch(0)
-              .prefault(0),
-            本场打赏: z.coerce
-              .number()
-              .transform((v) => _.clamp(v, 0, 9999999))
-              .catch(0)
-              .prefault(0),
-            当前点单: z.string().prefault('无'),
-          })
-          .prefault({}),
-      })
-      .prefault({}),
-    情报网: z
-      .object({
-        线上自荐: z.array(z.string()).prefault([]),
-        负债线索: z.array(z.string()).prefault([]),
-        校园八卦: z.array(z.string()).prefault([]),
-        掉马风险: z.coerce
-          .number()
-          .transform((v) => _.clamp(v, 0, 100))
-          .catch(0)
-          .prefault(0),
-      })
-      .prefault({}),
-    女伴花名册: z
-      .record(
-        z.string().describe('女伴姓名'),
-        z
-          .object({
-            身份与年龄: z.string().prefault('待初始化'),
-            外形与特征: z.string().prefault('待初始化'),
-            苦主状态: z.string().prefault('无'),
-            隐私协议: z.string().prefault('未签约'),
-            配合度: z.coerce
-              .number()
-              .transform((v) => _.clamp(v, 0, 100))
-              .catch(0)
-              .prefault(0),
-            沉沦度: z.coerce
-              .number()
-              .transform((v) => _.clamp(v, 0, 100))
-              .catch(0)
-              .prefault(0),
-            开发记录: z.string().prefault('尚未开发'),
-            个人掉马风险: z.coerce
-              .number()
-              .transform((v) => _.clamp(v, 0, 100))
-              .catch(0)
-              .prefault(0),
-          })
-          .prefault({}),
-      )
-      .prefault({}),
-  });
+export const Schema = z.object({
+  世界: z
+    .object({
+      当前时间: z.string().prefault('2025年06月14日 星期六 19:30'),
+      当前地点: z.string().prefault('平民区与海滩社区-廉价汽车旅馆单间'),
+    })
+    .prefault({}),
+  主角: z
+    .object({
+      美金: z.coerce
+        .number()
+        .transform(value => _.clamp(value, 0, 99999999))
+        .prefault(200),
+      合欢点: z.coerce
+        .number()
+        .transform(value => _.clamp(value, 0, 99999999))
+        .prefault(0),
+      社会身份与猎场: z.array(z.string()).prefault(['刚落地洛圣都的草根青年']),
+      已拥能力与道具: z
+        .record(
+          z.string().describe('能力或道具名'),
+          z.object({
+            分类: z.enum(['技能', '药品', '权柄', '物品', '知识', '情报']).prefault('物品'),
+            效果与状态: z.string().prefault(''),
+          }),
+        )
+        .prefault({}),
+    })
+    .prefault({}),
+  任务板: z
+    .object({
+      当前任务: z
+        .record(
+          z.string().describe('任务名'),
+          z.object({
+            目标特征: z.string().prefault(''),
+            玩法要求: z.string().prefault(''),
+            美金奖励: z.coerce.number().prefault(0),
+            进度: z.enum(['进行中', '已完成']).prefault('进行中'),
+            解锁专属货位: z.string().prefault(''),
+          }),
+        )
+        .prefault({}),
+    })
+    .prefault({}),
+  商城: z
+    .record(
+      z.enum(['常规货位', '任务专属货位']),
+      z
+        .record(
+          z.string().describe('商品名'),
+          z.object({
+            分类: z.enum(['技能', '药品', '权柄', '物品', '知识', '情报']).prefault('物品'),
+            合欢点价格: z.coerce.number().prefault(0),
+            效果简介: z.string().prefault(''),
+          }),
+        )
+        .prefault({}),
+    )
+    .prefault({
+      常规货位: {},
+      任务专属货位: {},
+    }),
+  后宫档案: z
+    .record(
+      z.string().describe('女性姓名'),
+      z.object({
+        综合评级: z.enum(['S', 'A', 'B', 'C']).prefault('C'),
+        阶层与职业: z.string().prefault(''),
+        名器与开发阶段: z.string().prefault(''),
+        态度阶段: z
+          .enum(['警惕抗拒', '礼貌疏离', '动摇试探', '顺从迎合', '沉沦依赖', '彻底驯服'])
+          .prefault('礼貌疏离'),
+        关系备注: z.string().prefault(''),
+      }),
+    )
+    .prefault({}),
+});
 
-export type SchemaType = z.infer<typeof Schema>;
+export type Schema = z.output<typeof Schema>;
