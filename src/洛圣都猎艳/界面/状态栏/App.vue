@@ -1,103 +1,89 @@
 <template>
-  <div class="status-shell">
+  <div class="ls-panel w-full max-w-3xl mx-auto my-1">
     <HeaderBar
-      :time="store.data.世界.当前时间"
-      :location="store.data.世界.当前地点"
-      :usd="store.data.主角.美金"
-      :points="store.data.主角.合欢点"
+      :world="store.data.世界"
+      :protagonist="store.data.主角"
+      :xiaomei="store.data.小魅"
       :expanded="expanded"
-      :badge-count="activeQuestCount"
       @toggle="expanded = !expanded"
     />
 
-    <div v-if="expanded" class="panel-body">
-      <TabNav v-model="activeTab" :tabs="tabs" />
+    <div v-show="expanded" class="p-3 space-y-3">
+      <!-- 标签切换 -->
+      <nav class="ls-tabs flex gap-1.5 p-1 rounded-lg">
+        <button
+          type="button"
+          class="ls-tab-btn flex-1 py-1.5 px-2.5 rounded-md text-xs font-medium transition-all"
+          :class="{ 'ls-tab-active': activeTab === 'targets' }"
+          @click="activeTab = 'targets'"
+        >
+          <i class="fa-solid fa-venus mr-1.5"></i>
+          猎艳档案
+          <span class="ls-tab-count ml-1">{{ targetCount }}</span>
+        </button>
 
-      <main class="tab-content">
-        <ProfileTab
-          v-if="activeTab === 'profile'"
-          :identities="store.data.主角.社会身份与猎场"
-          :items="store.data.主角.已拥能力与道具"
-        />
-        <QuestTab v-else-if="activeTab === 'quests'" :quests="store.data.任务板.当前任务" />
-        <ShopTab
-          v-else-if="activeTab === 'shop'"
-          :shop="store.data.商城"
-          :current-points="store.data.主角.合欢点"
-        />
-        <HaremTab v-else :harem="store.data.后宫档案" />
-      </main>
+        <button
+          type="button"
+          class="ls-tab-btn flex-1 py-1.5 px-2.5 rounded-md text-xs font-medium transition-all"
+          :class="{ 'ls-tab-active': activeTab === 'system' }"
+          @click="activeTab = 'system'"
+        >
+          <i class="fa-solid fa-sparkles mr-1.5"></i>
+          小魅与商城
+          <span class="ls-tab-count ml-1">{{ shopCount }}</span>
+        </button>
+      </nav>
+
+      <!-- 内容区 -->
+      <TargetList v-if="activeTab === 'targets'" :targets="store.data.已接触女性" />
+      <SystemPanel v-else :xiaomei="store.data.小魅" :shop="store.data.主角.商城已兑换" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import HaremTab from './components/HaremTab.vue';
 import HeaderBar from './components/HeaderBar.vue';
-import ProfileTab from './components/ProfileTab.vue';
-import QuestTab from './components/QuestTab.vue';
-import ShopTab from './components/ShopTab.vue';
-import TabNav, { type TabId, type TabMeta } from './components/TabNav.vue';
+import SystemPanel from './components/SystemPanel.vue';
+import TargetList from './components/TargetList.vue';
 import { useDataStore } from './store';
 
 const store = useDataStore();
 
 const expanded = ref(false);
-const activeTab = ref<TabId>('profile');
+const activeTab = ref<'targets' | 'system'>('targets');
 
-const activeQuestCount = computed(
-  () => Object.values(store.data.任务板.当前任务).filter(q => q.进度 === '进行中').length,
-);
-
-const exclusiveShopCount = computed(() => Object.keys(store.data.商城.任务专属货位 ?? {}).length);
-const totalShopCount = computed(
-  () => Object.keys(store.data.商城.常规货位 ?? {}).length + exclusiveShopCount.value,
-);
-
-const tabs = computed<TabMeta[]>(() => [
-  {
-    id: 'profile',
-    label: '身份道具',
-    icon: 'fa-solid fa-user-tie',
-    count: Object.keys(store.data.主角.已拥能力与道具).length,
-  },
-  {
-    id: 'quests',
-    label: '任务板',
-    icon: 'fa-solid fa-crosshairs',
-    count: activeQuestCount.value,
-  },
-  {
-    id: 'shop',
-    label: '动态商城',
-    icon: 'fa-solid fa-store',
-    count: totalShopCount.value,
-    highlight: exclusiveShopCount.value > 0,
-  },
-  {
-    id: 'harem',
-    label: '后宫档案',
-    icon: 'fa-solid fa-heart',
-    count: Object.keys(store.data.后宫档案).length,
-  },
-]);
+const targetCount = computed(() => Object.keys(store.data.已接触女性).length);
+const shopCount = computed(() => Object.keys(store.data.主角.商城已兑换).length);
 </script>
 
 <style scoped>
-.status-shell {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--c-bg);
-  border: 1px solid var(--c-border);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+.ls-tabs {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--c-border-subtle);
 }
 
-.panel-body {
-  background: var(--c-surface);
+.ls-tab-btn {
+  color: var(--c-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
-.tab-content {
-  padding: 12px 14px 14px;
+.ls-tab-btn:hover {
+  color: var(--c-text-main);
+}
+
+.ls-tab-active {
+  background: var(--c-primary-soft);
+  color: var(--c-text-main);
+  box-shadow: inset 0 0 0 1px var(--c-border);
+}
+
+.ls-tab-count {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.08);
 }
 </style>
