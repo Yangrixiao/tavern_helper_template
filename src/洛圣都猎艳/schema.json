@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "世界": {
+      "type": "object",
+      "properties": {
+        "日期时间": {
+          "type": "string"
+        },
+        "当前区域": {
+          "type": "string",
+          "enum": [
+            "富人山庄区",
+            "商业金融区",
+            "网红海滩区",
+            "夜店娱乐区",
+            "好卖坞影视",
+            "洛圣都校区",
+            "中产社区",
+            "底层街区"
+          ]
+        }
+      },
+      "required": [
+        "日期时间",
+        "当前区域"
+      ]
+    },
+    "主角": {
+      "type": "object",
+      "properties": {
+        "金钱": {
+          "type": "number"
+        },
+        "合欢点": {
+          "type": "number"
+        },
+        "商城已兑换": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "名称"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "类别": {
+                "type": "string"
+              },
+              "效果": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "类别",
+              "效果"
+            ]
+          }
+        }
+      },
+      "required": [
+        "金钱",
+        "合欢点",
+        "商城已兑换"
+      ]
+    },
+    "小魅": {
+      "type": "object",
+      "properties": {
+        "当前形态": {
+          "type": "string",
+          "enum": [
+            "虚影",
+            "实体化"
+          ]
+        },
+        "实体化进度": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "当前形态",
+        "实体化进度"
+      ]
+    },
+    "已接触女性": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "女性姓名"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "评级": {
+            "type": "string",
+            "enum": [
+              "S",
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "外貌与身份": {
+            "type": "string"
+          },
+          "名器": {
+            "type": "string"
+          },
+          "穿孔": {
+            "type": "string"
+          },
+          "性经验": {
+            "type": "string"
+          },
+          "弱点": {
+            "type": "string"
+          },
+          "好感度": {
+            "type": "number"
+          },
+          "堕落值": {
+            "type": "number"
+          },
+          "当前任务": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "评级",
+          "外貌与身份",
+          "名器",
+          "穿孔",
+          "性经验",
+          "弱点",
+          "好感度",
+          "堕落值",
+          "当前任务"
+        ]
+      }
+    }
+  },
+  "required": [
+    "世界",
+    "主角",
+    "小魅",
+    "已接触女性"
+  ]
+}
