@@ -105,7 +105,7 @@ function toggle() {
 <style scoped>
 .console {
   width: 100%;
-  margin: 6px auto;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--c-border);
   border-radius: 14px;
