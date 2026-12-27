@@ -505,6 +505,21 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "类型": {
+            "type": "string"
+          },
+          "年龄": {
+            "type": "number"
+          },
+          "身份": {
+            "type": "string"
+          },
+          "外貌": {
+            "type": "string"
+          },
+          "性经验档位": {
+            "type": "number"
+          },
           "关系阶段": {
             "type": "string",
             "enum": [
@@ -543,6 +558,11 @@
           }
         },
         "required": [
+          "类型",
+          "年龄",
+          "身份",
+          "外貌",
+          "性经验档位",
           "关系阶段",
           "好感度",
           "信任度",
