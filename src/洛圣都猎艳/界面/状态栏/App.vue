@@ -1,89 +1,246 @@
 <template>
-  <div class="ls-panel w-full max-w-3xl mx-auto my-1">
-    <HeaderBar
+  <section class="console" :class="{ 'is-open': expanded }" aria-label="VESPER 创作者后台状态栏">
+    <div class="perf" aria-hidden="true"></div>
+
+    <StatusHeader
       :world="store.data.世界"
-      :protagonist="store.data.主角"
-      :xiaomei="store.data.小魅"
+      :channel="store.data.频道"
+      :finance="store.data.财务"
       :expanded="expanded"
-      @toggle="expanded = !expanded"
+      @toggle="toggle"
     />
 
-    <div v-show="expanded" class="p-3 space-y-3">
-      <!-- 标签切换 -->
-      <nav class="ls-tabs flex gap-1.5 p-1 rounded-lg">
-        <button
-          type="button"
-          class="ls-tab-btn flex-1 py-1.5 px-2.5 rounded-md text-xs font-medium transition-all"
-          :class="{ 'ls-tab-active': activeTab === 'targets' }"
-          @click="activeTab = 'targets'"
-        >
-          <i class="fa-solid fa-venus mr-1.5"></i>
-          猎艳档案
-          <span class="ls-tab-count ml-1">{{ targetCount }}</span>
-        </button>
+    <Transition name="reveal">
+      <div v-show="expanded" class="body">
+        <nav class="tabbar" role="tablist" aria-label="状态栏分区">
+          <button
+            v-for="tab in tabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            class="tab"
+            :class="{ 'is-active': activeTab === tab.id }"
+            :aria-selected="activeTab === tab.id"
+            @click="activeTab = tab.id"
+          >
+            <i :class="tab.icon"></i>
+            <span>{{ tab.label }}</span>
+            <span v-if="tab.count !== null" class="tab-count num">{{ tab.count }}</span>
+          </button>
+        </nav>
 
-        <button
-          type="button"
-          class="ls-tab-btn flex-1 py-1.5 px-2.5 rounded-md text-xs font-medium transition-all"
-          :class="{ 'ls-tab-active': activeTab === 'system' }"
-          @click="activeTab = 'system'"
-        >
-          <i class="fa-solid fa-sparkles mr-1.5"></i>
-          小魅与商城
-          <span class="ls-tab-count ml-1">{{ shopCount }}</span>
-        </button>
-      </nav>
+        <div class="panes">
+          <div v-show="activeTab === 'overview'" class="pane">
+            <OverviewPanel />
+          </div>
+          <div v-show="activeTab === 'works'" class="pane">
+            <WorksPanel />
+          </div>
+          <div v-show="activeTab === 'people'" class="pane">
+            <PeoplePanel />
+          </div>
+          <div v-show="activeTab === 'backstage'" class="pane">
+            <BackstagePanel />
+          </div>
+        </div>
 
-      <!-- 内容区 -->
-      <TargetList v-if="activeTab === 'targets'" :targets="store.data.已接触女性" />
-      <SystemPanel v-else :xiaomei="store.data.小魅" :shop="store.data.主角.商城已兑换" />
-    </div>
-  </div>
+        <footer class="foot">
+          <span class="foot-word">VESPER</span>
+          <span class="foot-sep">/</span>
+          <span>创作者后台</span>
+          <span class="foot-tail">数值随本楼层 MVU 变量同步</span>
+        </footer>
+      </div>
+    </Transition>
+  </section>
 </template>
 
 <script setup lang="ts">
-import HeaderBar from './components/HeaderBar.vue';
-import SystemPanel from './components/SystemPanel.vue';
-import TargetList from './components/TargetList.vue';
+import BackstagePanel from './components/BackstagePanel.vue';
+import OverviewPanel from './components/OverviewPanel.vue';
+import PeoplePanel from './components/PeoplePanel.vue';
+import StatusHeader from './components/StatusHeader.vue';
+import WorksPanel from './components/WorksPanel.vue';
 import { useDataStore } from './store';
+
+type TabId = 'overview' | 'works' | 'people' | 'backstage';
 
 const store = useDataStore();
 
-const expanded = ref(false);
-const activeTab = ref<'targets' | 'system'>('targets');
+const expanded = useLocalStorage<boolean>('vesper-console:expanded', false);
+const activeTab = useLocalStorage<TabId>('vesper-console:tab', 'overview');
 
-const targetCount = computed(() => Object.keys(store.data.已接触女性).length);
-const shopCount = computed(() => Object.keys(store.data.主角.商城已兑换).length);
+const tabs = computed<{ id: TabId; label: string; icon: string; count: number | null }[]>(() => [
+  { id: 'overview', label: '总览', icon: 'fa-solid fa-gauge-high', count: null },
+  {
+    id: 'works',
+    label: '作品',
+    icon: 'fa-solid fa-clapperboard',
+    count: Object.keys(store.data.频道.作品档案).length,
+  },
+  {
+    id: 'people',
+    label: '人物',
+    icon: 'fa-solid fa-user-group',
+    count: Object.keys(store.data.角色).length + Object.keys(store.data.临时角色).length,
+  },
+  { id: 'backstage', label: '后台', icon: 'fa-solid fa-screwdriver-wrench', count: null },
+]);
+
+function toggle() {
+  expanded.value = !expanded.value;
+}
 </script>
 
 <style scoped>
-.ls-tabs {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--c-border-subtle);
+.console {
+  width: 100%;
+  max-width: 920px;
+  margin: 6px auto;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(232, 162, 63, 0.07), transparent 46%),
+    linear-gradient(180deg, #13131a 0%, #0e0e14 100%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: var(--c-text);
+  transition: border-color 0.25s ease;
 }
 
-.ls-tab-btn {
-  color: var(--c-text-muted);
+.console.is-open {
+  border-color: rgba(232, 162, 63, 0.22);
+}
+
+.perf {
+  height: 7px;
+  border-bottom: 1px solid var(--c-border);
+  background-image: radial-gradient(circle, rgba(232, 162, 63, 0.34) 1.2px, transparent 1.5px);
+  background-position: 5px center;
+  background-size: 13px 7px;
+  background-repeat: repeat-x;
+}
+
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  border: none;
+  color: var(--c-text-muted);
+  font-size: 11.5px;
   cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.ls-tab-btn:hover {
-  color: var(--c-text-main);
+.tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text);
 }
 
-.ls-tab-active {
+.tab.is-active {
+  border-color: rgba(232, 162, 63, 0.34);
   background: var(--c-primary-soft);
-  color: var(--c-text-main);
-  box-shadow: inset 0 0 0 1px var(--c-border);
+  color: var(--c-primary);
+  font-weight: 600;
 }
 
-.ls-tab-count {
-  display: inline-block;
+.tab > i {
+  font-size: 10.5px;
+}
+
+.tab-count {
   padding: 0 5px;
-  border-radius: 999px;
-  font-size: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.panes {
+  padding: 12px;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px 11px;
+  color: var(--c-text-faint);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.foot-word {
+  color: var(--c-text-muted);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.foot-sep {
+  opacity: 0.5;
+}
+
+.foot-tail {
+  margin-left: auto;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.reveal-enter-active,
+.reveal-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reveal-enter-from,
+.reveal-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 480px) {
+  .tabbar {
+    padding: 8px 8px;
+    gap: 2px;
+  }
+
+  .tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 2px;
+    font-size: 10px;
+  }
+
+  .tab-count {
+    line-height: 1.3;
+  }
+
+  .panes {
+    padding: 9px;
+  }
+
+  .foot-tail {
+    display: none;
+  }
 }
 </style>
