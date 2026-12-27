@@ -2,6 +2,16 @@
   <section class="console" :class="{ 'is-open': expanded }" aria-label="VESPER 创作者后台状态栏">
     <div class="perf" aria-hidden="true"></div>
 
+    <div v-if="!store.ready" class="notice" role="status">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div class="notice-body">
+        <p class="notice-title">变量尚未初始化 · 当前显示的是开局数据</p>
+        <p class="notice-desc">
+          请确认已导入角色卡内嵌世界书，再到 酒馆助手 → MVU 点击「重新读取初始变量」。数据就绪后本提示会自动消失。
+        </p>
+      </div>
+    </div>
+
     <StatusHeader
       :world="store.data.世界"
       :channel="store.data.频道"
@@ -95,8 +105,8 @@ function toggle() {
 <style scoped>
 .console {
   width: 100%;
-  max-width: 920px;
-  margin: 6px auto;
+  max-width: 760px;
+  margin: 4px auto;
   overflow: hidden;
   border: 1px solid var(--c-border);
   border-radius: 14px;
@@ -123,21 +133,54 @@ function toggle() {
   background-repeat: repeat-x;
 }
 
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 13px;
+  border-bottom: 1px solid rgba(255, 138, 76, 0.28);
+  background: rgba(255, 138, 76, 0.08);
+}
+
+.notice > i {
+  margin-top: 2px;
+  color: var(--c-warning);
+  font-size: 11px;
+}
+
+.notice-body {
+  min-width: 0;
+}
+
+.notice-title {
+  color: var(--c-warning);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.notice-desc {
+  margin-top: 1px;
+  color: var(--c-text-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
 .tabbar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  padding: 9px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--c-border);
 }
 
 .tab {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 5px;
   min-width: 0;
-  padding: 6px 4px;
+  padding: 6px 12px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -176,14 +219,14 @@ function toggle() {
 }
 
 .panes {
-  padding: 12px;
+  padding: 10px;
 }
 
 .foot {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 0 14px 11px;
+  padding: 0 12px 9px;
   color: var(--c-text-faint);
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -220,7 +263,9 @@ function toggle() {
 
 @media (max-width: 480px) {
   .tabbar {
-    padding: 8px 8px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 6px;
     gap: 2px;
   }
 
@@ -236,7 +281,7 @@ function toggle() {
   }
 
   .panes {
-    padding: 9px;
+    padding: 8px;
   }
 
   .foot-tail {

@@ -87,7 +87,7 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
 
 <style scoped>
 .head {
-  padding: 12px 15px 11px;
+  padding: 10px 13px 9px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent);
   border-bottom: 1px solid var(--c-border);
   cursor: pointer;
@@ -98,11 +98,11 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 5px 10px;
 }
 
 .head-bottom {
-  margin-top: 9px;
+  margin-top: 7px;
   row-gap: 6px;
 }
 
@@ -152,7 +152,7 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
 }
 
 .channel-name {
-  max-width: 190px;
+  max-width: 180px;
   overflow: hidden;
   color: var(--c-text);
   font-size: 13px;
@@ -198,7 +198,7 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
-  gap: 3px 12px;
+  gap: 3px 10px;
   min-width: 0;
   color: var(--c-text-muted);
   font-size: 11px;
@@ -218,7 +218,7 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
 
 .meta-place {
   display: inline-block;
-  max-width: 260px;
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -233,7 +233,7 @@ const dateText = computed(() => `${formatDate(props.world.日期)} · 周${props
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-left: auto;
 }
 
