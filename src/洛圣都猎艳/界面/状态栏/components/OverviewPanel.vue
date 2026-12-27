@@ -287,8 +287,8 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
 .gauges {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
-  margin-top: 10px;
+  gap: 10px 16px;
+  margin-top: 12px;
 }
 
 .gauge-head {
@@ -310,7 +310,7 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 8px;
-  margin-top: 9px;
+  margin-top: 11px;
 }
 
 .mood-quote {
@@ -323,8 +323,8 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
   display: flex;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 10px;
+  gap: 8px 22px;
+  margin-bottom: 12px;
 }
 
 .cash {
@@ -376,7 +376,7 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
 .econ-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 8px 14px;
+  gap: 10px 16px;
 }
 
 .bill-list,
@@ -385,7 +385,7 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
 .event-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .bill {
@@ -468,7 +468,7 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
 }
 
 .mini-empty {
-  padding: 8px 2px;
+  padding: 10px 2px;
   color: var(--c-text-faint);
   font-size: 11px;
   line-height: 1.6;
@@ -477,7 +477,7 @@ function isUrgent(bill: Schema['财务']['待缴账单'][string]): boolean {
 .board {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 14px;
+  gap: 10px 16px;
 }
 
 .appt {

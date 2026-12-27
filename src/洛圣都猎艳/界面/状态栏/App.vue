@@ -105,8 +105,8 @@ function toggle() {
 <style scoped>
 .console {
   width: 100%;
-  max-width: 760px;
-  margin: 4px auto;
+  max-width: 920px;
+  margin: 6px auto;
   overflow: hidden;
   border: 1px solid var(--c-border);
   border-radius: 14px;
@@ -167,20 +167,20 @@ function toggle() {
 }
 
 .tabbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--c-border);
 }
 
 .tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   min-width: 0;
-  padding: 6px 12px;
+  padding: 6px 4px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -219,14 +219,14 @@ function toggle() {
 }
 
 .panes {
-  padding: 10px;
+  padding: 12px;
 }
 
 .foot {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 0 12px 9px;
+  padding: 0 14px 11px;
   color: var(--c-text-faint);
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -263,9 +263,7 @@ function toggle() {
 
 @media (max-width: 480px) {
   .tabbar {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 6px 6px;
+    padding: 8px 8px;
     gap: 2px;
   }
 
@@ -281,7 +279,7 @@ function toggle() {
   }
 
   .panes {
-    padding: 8px;
+    padding: 9px;
   }
 
   .foot-tail {

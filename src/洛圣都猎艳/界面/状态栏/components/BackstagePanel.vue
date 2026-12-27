@@ -140,7 +140,7 @@ const rivals = computed(() =>
 .skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
+  gap: 9px 16px;
 }
 
 .skill-head {
@@ -170,15 +170,15 @@ const rivals = computed(() =>
 }
 
 .skill-sex {
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: 11px;
+  padding-top: 9px;
   border-top: 1px dashed var(--c-border);
 }
 
 .device-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
 }
 
 .device {
@@ -229,7 +229,7 @@ const rivals = computed(() =>
 .rival-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .rival {
