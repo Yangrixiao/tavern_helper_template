@@ -43,13 +43,15 @@
     <div v-show="sub === 'core'">
       <p v-if="core.length" class="people-hint">
         <i class="fa-solid fa-arrow-down-wide-short"></i>
-        按好感度排序 · 共 {{ core.length }} 位 · 点开看偏好与边界
+        按好感度排序 · 共 {{ core.length }} 位 · 点开看外貌、偏好与边界
       </p>
       <div v-if="core.length" class="person-list">
         <details v-for="person in core" :key="person.name" class="sb-card person">
           <summary class="person-summary">
             <div class="person-line">
               <span class="person-name">{{ person.name }}</span>
+              <span class="temp-age num">{{ person.年龄 }} 岁</span>
+              <span v-if="person.类型" class="badge tone-muted">{{ person.类型 }}</span>
               <span class="badge" :class="`tone-${relationTone(person.关系阶段)}`">{{ person.关系阶段 }}</span>
               <span class="person-flags">
                 <span v-if="person.已合作" class="flag tone-success">
@@ -60,6 +62,11 @@
                 </span>
               </span>
               <i class="fa-solid fa-chevron-down caret" aria-hidden="true"></i>
+            </div>
+
+            <div class="person-submeta">
+              <span v-if="person.身份" class="temp-role">{{ person.身份 }}</span>
+              <span class="badge tone-info">性经验 · {{ experienceLabel(person.性经验档位) }}（{{ person.性经验档位 }}/7）</span>
             </div>
 
             <div class="person-meters">
@@ -87,12 +94,16 @@
           </summary>
 
           <div class="person-detail">
+            <div v-if="person.外貌" class="pd-row">
+              <span class="pd-label pd-label-info">外貌</span>
+              <p class="pd-text">{{ person.外貌 }}</p>
+            </div>
             <div class="pd-row">
-              <span class="pd-label">偏好</span>
+              <span class="pd-label pd-label-accent">偏好</span>
               <p class="pd-text">{{ person.偏好 }}</p>
             </div>
             <div class="pd-row">
-              <span class="pd-label">边界</span>
+              <span class="pd-label pd-label-warning">边界</span>
               <p class="pd-text">{{ person.边界 }}</p>
             </div>
           </div>
@@ -101,7 +112,7 @@
       <div v-else class="sb-empty">
         <i class="fa-solid fa-user-group"></i>
         <p class="sb-empty-title">还没有核心角色</p>
-        <p class="sb-empty-desc">角色档案会出现在这里。</p>
+        <p class="sb-empty-desc">剧情中结识或点名生成的知名女性角色，会记录在这里。</p>
       </div>
     </div>
 
@@ -347,6 +358,18 @@ const partners = computed(() =>
   color: var(--c-primary);
 }
 
+.person-submeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+.person-submeta .temp-role {
+  margin-top: 0;
+}
+
 .person-meters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -412,7 +435,15 @@ const partners = computed(() =>
   letter-spacing: 0.06em;
 }
 
-.pd-row + .pd-row .pd-label {
+.pd-label-info {
+  color: var(--c-info);
+}
+
+.pd-label-accent {
+  color: var(--c-accent);
+}
+
+.pd-label-warning {
   color: var(--c-warning);
 }
 

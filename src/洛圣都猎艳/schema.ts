@@ -84,6 +84,11 @@ export const Schema = z.object({
     备注: z.string(),
   })),
   角色: z.record(z.string().describe('姓名'), z.object({
+    类型: z.string(),
+    年龄: z.coerce.number().transform(value => Math.max(18, Math.round(value))),
+    身份: z.string(),
+    外貌: z.string(),
+    性经验档位: z.coerce.number().transform(value => _.clamp(Math.round(value), 1, 7)),
     关系阶段: z.enum(['陌生', '认识', '熟络', '暧昧', '亲密', '恋人', '疏远']),
     好感度: z.coerce.number().transform(value => _.clamp(value, 0, 100)),
     信任度: z.coerce.number().transform(value => _.clamp(value, 0, 100)),
